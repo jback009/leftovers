@@ -16,7 +16,7 @@ Setup Instructions:
 
 3. Database Connection
    Database is hosted on AWS RDS
-   Connection string: postgresql://postgres:RateApp2024!@rateapp.c98oqscikd1q.us-east-2.rds.amazonaws.com:5432/postgres
+   Set DB_HOST, DB_PORT, DB_NAME, DB_USER, and DB_PASSWORD in backend/.env
 
 4. Recommendation Service Setup (REQUIRED)
    Navigate to recommendation-service directory (leftovers/recommendation-service):

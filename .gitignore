@@ -43,3 +43,6 @@ __pycache__/
 
 venv/
 coverage/
+# Local env and logs
+.env
+*.log

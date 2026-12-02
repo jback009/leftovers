@@ -22,11 +22,11 @@ app.add_middleware(
 # Database connection
 def get_db_connection():
     return psycopg2.connect(
-        host="rateapp.c98oqscikd1q.us-east-2.rds.amazonaws.com",
-        port=5432,
-        database="postgres", 
-        user="postgres",
-        password="RateApp2024!"
+        host=os.environ["DB_HOST"],
+        port=int(os.environ.get("DB_PORT", "5432")),
+        database=os.environ.get("DB_NAME", "postgres"),
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
     )
 
 class RecommendationRequest(BaseModel):

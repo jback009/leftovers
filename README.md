@@ -1,5 +1,24 @@
 # leftovers
 
+**Leftovers (R'ATE)** is a restaurant and menu-item review app built by a 4-person team for UCR CS180, with a React Native (Expo) frontend, a Node.js/Express backend, PostgreSQL, and a Python recommendation service.
+
+> This is my fork of [arieen17/leftovers](https://github.com/arieen17/leftovers).
+
+## My Contributions (Jonathan Backues)
+
+I led the backend and infrastructure.
+
+- **Backend API**: Designed and built the Node.js/Express REST API, with routes for auth, users, restaurants, menu items, reviews, review interactions (likes and comments), maps, and recommendations.
+- **Auth**: JWT-based authentication with bcrypt password hashing.
+- **Database**: Designed the PostgreSQL schema (users, restaurants, menu items, reviews, comments), with migrations and seed data, hosted on AWS RDS.
+- **Recommendation service**: Built a Python microservice (FastAPI, pandas, scikit-learn) that does collaborative filtering using cosine similarity over user–item ratings, with a popularity-based fallback for new users.
+- **Deployment**: Set up and deployed the backend on AWS EC2.
+- **Integration**: Connected most of the React Native frontend to the backend API, including login/signup, profiles, likes, comments, and review creation.
+
+*Some of my commits appear under "EC2 Default User" because they were made directly from the deployment server.*
+
+## Original project README
+
 CS180 - Leftovers
 
 ## Expo starter
@@ -54,39 +73,7 @@ npm test
 npm run test:coverage
 ```
 
-### Database Connection
+### Configuration
 
-- **Host**: `rateapp.c98oqscikd1q.us-east-2.rds.amazonaws.com`
-- **Port**: `5432`
-- **Database**: `postgres`
-- **Username**: `postgres`
-- **Connection String**:
+The backend and recommendation service read database settings from environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`). See `recommendation-service/.env.example`. The original AWS deployment (RDS, S3, EC2) is no longer maintained.
 
-```
-  postgresql://postgres:RateApp2024!@rateapp.c98oqscikd1q.us-east-2.rds.amazonaws.com:5432/postgres
-```
-
-### S3 Bucket (Image Storage)
-
-- **Bucket Name**: `rateapp-images-2025`
-- **Region**: `us-east-2`
-- **URL Format**: `https://rateapp-images-2025.s3.us-east-2.amazonaws.com/[filename]`
-
-### EC2 Server
-
-- **Public IP**: `52.15.240.106`
-- **SSH Access**:
-
-```bash
-  ssh -i "rate-key-pair.pem" ec2-user@52.15.240.106
-```
-
-### Testing Database Connection
-
-```bash
-# From EC2
-psql -h rateapp.c98oqscikd1q.us-east-2.rds.amazonaws.com -p 5432 -U postgres
-
-# Test connectivity
-nc -zv rateapp.c98oqscikd1q.us-east-2.rds.amazonaws.com 5432
-```
